@@ -33,12 +33,12 @@ void sum(int arr[], int size){
 
 
 void avg(int arr[], int size){
-    int avg = 0;
+    int sum = 0;
     for(int i=0;i<size;i++){
-         avg+= arr[i];
+         sum+= arr[i];
     }
 
-    cout<<"Average of all the elements of array is "<<avg/size<<endl;
+    cout<<"Average of all the elements of array is "<<sum/size<<endl;
 }
 
 

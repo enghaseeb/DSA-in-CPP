@@ -4,30 +4,27 @@ using namespace::std;
 
 const int N = 5;
 
-int main(){
-	int arr[N] = {5,4,3,2,1};
-	
+void insertionSort(int arr[]){
 	for(int i = 1; i < N; i++){
+		int curr = arr[i];
+		int prev = i-1;
 		
-		int key = arr[i];
-		int j = i - 1;
-		
-		while(j >= 0 && arr[j] > key){
-			
-			arr[j+1] = arr[j];
-			j--;
-			
+		while(prev >= 0 && arr[prev] < curr){
+			arr[prev+1] = arr[prev];
+			prev--;
 		}
 		
-		arr[j+1] = key;
-		
+		arr[prev+1] = curr;
 	}
+}
+
+int main(){
+	int arr[N] = {1,2,3,4,5};
+	
+	insertionSort(arr);
 	
 	for(int i = 0; i < N; i++){
-		
-		cout<< arr[i] << "\t";
-		
+		cout << arr[i] << "\t";
 	}
-	
 	return 0;
 }

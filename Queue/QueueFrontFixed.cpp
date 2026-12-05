@@ -28,7 +28,7 @@ public:
             return;
         }
         
-        arr[rear++] = x;
+        arr[++rear] = x;
         cout << x << " enqueued. front = " << front << ", rear = " << rear << "\n";
     }
 

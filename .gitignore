@@ -7,3 +7,11 @@
 #Ignore IDE specific folders
 .vscode/
 .idea/
+# Compiled binaries
+*.exe
+*.o
+*.out
+
+# VS Code & Code Runner temp files
+.vscode/
+tempCodeRunnerFile.*

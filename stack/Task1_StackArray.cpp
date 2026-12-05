@@ -24,6 +24,7 @@ public:
             cout << "Overflow! Stack is full.\n";
             return;
         }
+        
         top = top + 1;
         arr[top] = item;
         cout << item << " inserted.\n";

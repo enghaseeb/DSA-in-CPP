@@ -39,7 +39,7 @@ class Queue{
 		}
 		
 		bool isEmpty() {
-            return front > 4;
+            return front > rear || rear == -1;
         }
 };
 

@@ -5,7 +5,7 @@ using namespace::std;
 int main(){
 	int array[7] = {3, -4, 5, 4, -1, 7, -8};
 	int size = 7;
-	int maxSum = 0;
+	int maxSum = INT_MIN;
 	
 	for(int st=0; st<size; st++){
 		int currentSum = 0;

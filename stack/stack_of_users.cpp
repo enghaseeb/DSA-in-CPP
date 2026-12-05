@@ -70,7 +70,5 @@ int main(){
 	name->pop();
 
 	
-	
-	
 	return 0;
 }

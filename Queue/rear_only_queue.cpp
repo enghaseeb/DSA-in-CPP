@@ -21,6 +21,7 @@ class Queue {
 			}
 			
 			array[++rear] = val;
+			count++;
 			return array[rear];
 		
 		}
@@ -54,6 +55,8 @@ int main() {
 	while(!q->isEmpty()){
 		q->dequeue();
 	}
+	
+	
 		
 	
 	delete[] q;

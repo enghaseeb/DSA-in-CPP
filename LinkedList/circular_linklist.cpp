@@ -1,16 +1,14 @@
 #include <iostream>
 
-using namespace std;
+using namespace::std;
 
 class Node {
     public:
         int data;
         Node* next;
-        Node* prev; 
         Node(int a){
             data = a;
             next = NULL;
-            prev = NULL; 
         }
 };
 
@@ -24,19 +22,16 @@ class CircularLinkList {
             tail = NULL; 
         }
         
-        // 1. Insertion Functions
+        
         void insertAtFront(int a){
             Node* newNode = new Node(a);
             if(head == NULL){
                 head = newNode;
                 tail = newNode;
-                newNode->next = head;
-                newNode->prev = head;
+                newNode->next = head; 
             } else {
                 newNode->next = head;
-                newNode->prev = tail;
-                head->prev = newNode;
-                tail->next = newNode;
+                tail->next = newNode; 
                 head = newNode; 
             }
             cout << "Inserted " << a << " at front." << endl;
@@ -48,12 +43,9 @@ class CircularLinkList {
                 head = newNode;
                 tail = newNode; 
                 newNode->next = head;
-                newNode->prev = head;
             } else {
                 tail->next = newNode;
-                newNode->prev = tail;
                 newNode->next = head; 
-                head->prev = newNode; 
                 tail = newNode;       
             }
             cout << "Inserted " << a << " at end." << endl;
@@ -74,7 +66,7 @@ class CircularLinkList {
             }
             
             Node* temp = head;
-            int i = 1;
+            int i = 1;           
             
             while(i < position - 1) {
                 temp = temp->next;
@@ -92,13 +84,11 @@ class CircularLinkList {
             
             Node* newNode = new Node(a);
             newNode->next = temp->next;
-            newNode->prev = temp; 
-            temp->next->prev = newNode; 
             temp->next = newNode;
             cout << "Inserted " << a << " at position " << position << "." << endl;
         }
         
-        // 1. Deletion Functions
+        
         void deleteFromFront(){
             if(head == NULL){
                 cout << "List is empty. Nothing to delete." << endl;
@@ -113,8 +103,7 @@ class CircularLinkList {
                 tail = NULL;
             } else {
                 head = head->next; 
-                head->prev = tail;
-                tail->next = head;
+                tail->next = head; 
             }
             delete temp;       
         }
@@ -132,9 +121,12 @@ class CircularLinkList {
                 head = NULL;
                 tail = NULL;
             } else {
-                tail = tail->prev;
-                tail->next = head;
-                head->prev = tail;
+                Node* prevNode = head;
+                while(prevNode->next != tail) {
+                    prevNode = prevNode->next;
+                }
+                tail = prevNode;
+                tail->next = head; 
             }
             delete temp; 
         }
@@ -154,15 +146,21 @@ class CircularLinkList {
             }
             
             Node* temp = head;
+            Node* prevNode = NULL;
             int i = 1;
             
             while(i < position) {
+                prevNode = temp;
                 temp = temp->next;
                 i++;
                 if(temp == head) {
                     cout << "Position out of bounds." << endl;
                     return;
                 }
+                if(temp == tail){
+                	deleteFromEnd();
+                	return;
+				}
             }
             
             if(temp == tail){
@@ -171,12 +169,10 @@ class CircularLinkList {
             }
             
             cout << "Deleted " << temp->data << " from position " << position << "." << endl;
-            temp->prev->next = temp->next;
-            temp->next->prev = temp->prev;
+            prevNode->next = temp->next; 
             delete temp;           
         }
         
-        // 1. Forward Display Function
         void Display(){
             if(head == NULL) {
                 cout << "List is empty." << endl;
@@ -185,35 +181,29 @@ class CircularLinkList {
             Node* temp = head;
             cout << "Forward List: ";
             do {
-                cout << temp->data << " <-> ";
+                cout << temp->data << " -> ";
                 temp = temp->next;
             } while(temp != head);
             cout << "(Back to Head: " << head->data << ")" << endl;
         }
-
-        // 2. Display Size and Elements in Reverse Order
-        void displaySizeAndReverse(){
+        
+        void displaySizeAndForward(){
             if(head == NULL){
                 cout << "List Size: 0" << endl;
-                cout << "Reverse List: List is empty." << endl;
                 return;
             }
             
             int size = 0;
-            Node* temp = tail;
+            Node* temp = head;
             
-            cout << "Reverse List: ";
             do {
-                cout << temp->data << " <-> ";
                 size++;
-                temp = temp->prev;
-            } while(temp != tail);
-            cout << "(Back to Tail: " << tail->data << ")" << endl;
+                temp = temp->next;
+            } while(temp != head);
             
             cout << "Total List Size: " << size << " element(s)" << endl;
         }
         
-        // 3. Cycle-Safe Search Function
         void Search(int value){
             if(head == NULL){
                 cout << "Value " << value << " NOT found (List is empty)." << endl;
@@ -224,12 +214,10 @@ class CircularLinkList {
             int position = 1;
             bool found = false;
             
-            // Stopping mechanism: Stop once temp wraps all the way back around to head
             do {
                 if(temp->data == value){
                     cout << "Value " << value << " found at position: " << position << endl;
                     found = true;
-                    // Continuing instead of breaking to match all duplicate instances if they exist
                 }
                 temp = temp->next;
                 position++;
@@ -247,7 +235,7 @@ int main(){
     
     do {
         cout << "\n==============================================" << endl;
-        cout << "   DOUBLY CIRCULAR LINKED LIST MENU SYSTEM    " << endl;
+        cout << "   SINGLY CIRCULAR LINKED LIST MENU SYSTEM    " << endl;
         cout << "==============================================" << endl;
         cout << "1. Insert at Front" << endl;
         cout << "2. Insert at End" << endl;
@@ -257,7 +245,7 @@ int main(){
         cout << "6. Delete from Specific Position" << endl;
         cout << "7. Search Value (With Cycle-Stopping Mechanism)" << endl;
         cout << "8. Display List (Forward)" << endl;
-        cout << "9. Display Size & List (Reverse Order)" << endl;
+        cout << "9. Display Total List Size" << endl;
         cout << "0. Exit Program" << endl;
         cout << "==============================================" << endl;
         cout << "Enter your choice: ";
@@ -302,7 +290,7 @@ int main(){
                 list.Display();
                 break;
             case 9:
-                list.displaySizeAndReverse();
+                list.displaySizeAndForward();
                 break;
             case 0:
                 cout << "Exiting menu system. Goodbye!" << endl;

@@ -2,6 +2,8 @@
 #include <cstdlib>
 #include <ctime>
 
+using namespace::std;
+
 class Car {
 private:
     int xPosition;
@@ -49,7 +51,7 @@ public:
 
     // Displays current attribute states
     void currState() const {
-        std::cout << "Pos: (" << xPosition << ", " << yPosition << ") | Speed: " << speed;
+        cout << "Pos: (" << xPosition << ", " << yPosition << ") | Speed: " << speed;
     }
 };
 
@@ -58,7 +60,7 @@ void checkCollisions(const Car cars[], int totalCars) {
     for (int i = 0; i < totalCars; ++i) {
         for (int j = i + 1; j < totalCars; ++j) {
             if (cars[i].getX() == cars[j].getX() && cars[i].getY() == cars[j].getY()) {
-                std::cout << "  [!] COLLISION DETECTED: Car " << i << " and Car " << j 
+                cout << "  [!] COLLISION DETECTED: Car " << i << " and Car " << j 
                           << " are both at (" << cars[i].getX() << ", " << cars[i].getY() << ")\n";
             }
         }
@@ -82,12 +84,12 @@ int main() {
         
         cars[i] = Car(randomX, randomY, randomSpeed);
 
-        std::cout << "Car " << i << " -> ";
+        cout << "Car " << i << " -> ";
         cars[i].currState();
-        std::cout << "\n";
+        cout << "\n";
     }
 
-    std::cout << "\n=== Starting Simulation (100 Iterations) ===\n";
+    cout << "\n=== Starting Simulation (100 Iterations) ===\n";
 
     for (int iter = 1; iter <= 100; ++iter) {
         // 1. Randomly select car index (0 to 9)
@@ -113,10 +115,10 @@ int main() {
         }
 
         // Display current update
-        std::cout << "Step " << iter << " | Moved Car " << carIndex 
+        cout << "Step " << iter << " | Moved Car " << carIndex 
                   << " (Dir " << direction << ") -> ";
         cars[carIndex].currState();
-        std::cout << "\n";
+        cout << "\n";
 
         // Check for collisions across all cars
         checkCollisions(cars, NUM_CARS);
