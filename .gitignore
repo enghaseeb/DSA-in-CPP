@@ -15,3 +15,10 @@
 # VS Code & Code Runner temp files
 .vscode/
 tempCodeRunnerFile.*
+
+# Compiled binaries & temp files
+*.exe*
+*.o
+*.out
+tempCodeRunnerFile.*
+.vscode/
